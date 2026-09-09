@@ -1,14 +1,20 @@
 from joueur import Joueur
 class Equipe:
-    def __init__(self, nom: str, ville: str, joueurs: list[Joueur], score: int, buts_pour: int, buts_contre: int):
-        self.nom=nom
-        self.ville=ville
-        self.joueurs=joueurs
+    def __init__(self, nom_equipe: str, liste_joueurs: list[Joueur], score: int, buts_pour: int, buts_contre: int):
+        self.nom_equipe=nom_equipe
+        self.liste_joueurs=liste_joueurs
         self.score=score
         self.buts_pour=buts_pour
         self.buts_contre=buts_contre
     # note: mis list[joueur] à joueurs pour que l'attribut prenne une liste de joueur.
 
+#ajouter un joueur
+    def ajouteur_joueurs(self, joueur):
+        self.liste_joueurs.append(joueur)
+        
+    #retirer un joueur
+    def enlever_joueur(self, joueur):
+        self.liste_joueurs.remove(joueur)
 #augmenter le score de l'équipe au classement
     def augmenter_score(self, nb_point):
         self.score+=nb_point
