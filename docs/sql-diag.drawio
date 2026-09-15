@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="rGlOG0F32iX-NpzZXOdZ">
-    <mxGraphModel dx="2085" dy="2570" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2155" dy="2008" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -62,7 +62,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="GsRGQWRtPU9pqDcQ9eGo-72" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;" value="Joueur" vertex="1">
-          <mxGeometry height="220.47" width="320" x="383.97" y="80" as="geometry" />
+          <mxGeometry height="220.47" width="320" x="394.64000000000004" y="90" as="geometry" />
         </mxCell>
         <mxCell id="GsRGQWRtPU9pqDcQ9eGo-73" parent="GsRGQWRtPU9pqDcQ9eGo-72" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeColor=inherit;top=0;left=0;right=0;bottom=1;" value="" vertex="1">
           <mxGeometry height="30" width="320" y="30" as="geometry" />
@@ -143,7 +143,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="GsRGQWRtPU9pqDcQ9eGo-91" parent="1" style="shape=table;startSize=30;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;" value="Match" vertex="1">
-          <mxGeometry height="291.04" width="410" x="750" y="330" as="geometry" />
+          <mxGeometry height="301.93" width="410" x="770.5" y="319.11" as="geometry" />
         </mxCell>
         <mxCell id="GsRGQWRtPU9pqDcQ9eGo-92" parent="GsRGQWRtPU9pqDcQ9eGo-91" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeColor=inherit;top=0;left=0;right=0;bottom=1;" value="" vertex="1">
           <mxGeometry height="30" width="410" y="30" as="geometry" />
@@ -237,16 +237,16 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="GsRGQWRtPU9pqDcQ9eGo-113" parent="GsRGQWRtPU9pqDcQ9eGo-91" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeColor=inherit;top=0;left=0;right=0;bottom=0;" value="" vertex="1">
-          <mxGeometry height="30" width="410" y="240" as="geometry" />
+          <mxGeometry height="50" width="410" y="240" as="geometry" />
         </mxCell>
         <mxCell id="GsRGQWRtPU9pqDcQ9eGo-114" parent="GsRGQWRtPU9pqDcQ9eGo-113" style="shape=partialRectangle;overflow=hidden;connectable=0;fillColor=none;strokeColor=inherit;top=0;left=0;bottom=0;right=0;" value="" vertex="1">
-          <mxGeometry height="30" width="30" as="geometry">
-            <mxRectangle height="30" width="30" as="alternateBounds" />
+          <mxGeometry height="50" width="30" as="geometry">
+            <mxRectangle height="50" width="30" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="GsRGQWRtPU9pqDcQ9eGo-115" parent="GsRGQWRtPU9pqDcQ9eGo-113" style="shape=partialRectangle;overflow=hidden;connectable=0;fillColor=none;align=left;strokeColor=inherit;top=0;left=0;bottom=0;right=0;spacingLeft=6;" value="FOREIGN KEY (id_equipe2) REFERENCES Equipe(id_equipe)" vertex="1">
-          <mxGeometry height="30" width="380" x="30" as="geometry">
-            <mxRectangle height="30" width="380" as="alternateBounds" />
+        <mxCell id="GsRGQWRtPU9pqDcQ9eGo-115" parent="GsRGQWRtPU9pqDcQ9eGo-113" style="shape=partialRectangle;overflow=hidden;connectable=0;fillColor=none;align=left;strokeColor=inherit;top=0;left=0;bottom=0;right=0;spacingLeft=6;" value="FOREIGN KEY (id_equipe2) REFERENCES Equipe(id_equipe)&#xa;&#xa;CHECK (id_equipe1 != id_equipe2)" vertex="1">
+          <mxGeometry height="50" width="380" x="30" as="geometry">
+            <mxRectangle height="50" width="380" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="gkJc8_OpBptlGgPQZQ7e-1" edge="1" parent="1" source="GsRGQWRtPU9pqDcQ9eGo-59" style="endArrow=none;html=1;rounded=0;exitX=0.464;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="GsRGQWRtPU9pqDcQ9eGo-82" value="">
