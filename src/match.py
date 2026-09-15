@@ -1,4 +1,4 @@
-from equipe import Equipe
+from src.equipe import Equipe
 class Match:
     def __init__(self,equipe1: Equipe, equipe2: Equipe, score_equipe1: int, score_equipe2: int, match_termine: bool):
         self.equipe1=equipe1
