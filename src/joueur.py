@@ -21,4 +21,4 @@ class Joueur:
             self.equipe = equipe
     #méthode pour augmenter son nombre de buts.
     def ajouter_but(self, buts):
-        self.nb_but+=buts 
+        self.nb_but+=buts
