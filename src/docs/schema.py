@@ -10,3 +10,7 @@ def creer_tables():
     #exécute le script SQL pour créer la base de données et les tables
     conn = get_connexion()
     conn.executescript(sql)
+    #valide les changements
+    conn.commit() 
+    #ferme la connexion à la base de données
+    conn.close()
