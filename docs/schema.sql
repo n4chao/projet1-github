@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS Equipe (
     buts_pour INT DEFAULT 0,
     buts_contre INT DEFAULT 0,
     score INT DEFAULT 0
-)
+);
 
 #Insertions table Joueur 
 CREATE TABLE IF NOT EXISTS Joueur (
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS Joueur (
     nombre_buts INT DEFAULT 0,
     id_equipe INT,
     foreign key(id_equipe) REFERENCES Equipe(id_equipe)
-)
+);
 
 #Insertions table Match
 CREATE TABLE IF NOT EXISTS Match (
@@ -30,4 +30,4 @@ CREATE TABLE IF NOT EXISTS Match (
     foreign key(id_equipe1) REFERENCES Equipe(id_equipe),
     foreign key(id_equipe2) REFERENCES Equipe(id_equipe)
     CHECK (id_equipe1 != id_equipe2) -- Ajout de la contrainte CHECK 
-)
+);
