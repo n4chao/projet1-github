@@ -1,13 +1,61 @@
+from src.docs.connexion_db import get_connexion
 from src.equipe import Equipe
+
+
 class Joueur:
-    @staticmethod
-    def ajouter_joueur_equipe(id_joueur, id_equipe):
-        #ligne placeholder pour que la méthode fonctionne, mais cette ligne est vouée à disparaître.
-        print("et non, toujours pas possible")
+
+    
+        @staticmethod
+def ajouter_joueur_equipe(id_joueur, id_equipe):
+    conn = get_connexion()
+    cur = conn.cursor()
+
+    cur.execute(
+        """
+        UPDATE Joueur
+        SET id_equipe = ?
+        WHERE id_joueur = ?
+        """,
+        (
+            id_equipe,
+            id_joueur
+        )
+    )
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
     @staticmethod
     def lister_par_equipe(id_equipe):
-        #encore une ligne qui ne sert à rien
-        print("Faut vraiment le taper lui, Ludo, ce développeur fatiguant qui met des méthodes qui ne fonctionnent pas. Mais bon, c'est pour le moment, hein.")
+        conn = get_connexion()
+        cur = conn.cursor()
+
+        cur.execute(
+            """
+            SELECT *
+            FROM Joueur
+            WHERE id_equipe = ?
+            """,
+            (id_equipe,)
+        )
+
+        rows = cur.fetchall()
+
+        cur.close()
+        conn.close()
+
+        return [
+            Joueur(
+                row["nom"],
+                row["prenom"],
+                row["age"],
+                row["numero"],
+                row["equipe"],
+                row["nb_but"]
+            )
+            for row in rows
+        ]
 
     def __init__(self, nom: str, prenom: str, age: int, numero: int, equipe: Equipe, nb_but: int):
         self.nom = nom
@@ -16,9 +64,11 @@ class Joueur:
         self.numero = numero
         self.equipe = equipe
         self.nb_but = nb_but
-        #placer le joueur dans une équipe
+
+        # placer le joueur dans une équipe
         def placer_dans_equipe(self, equipe):
             self.equipe = equipe
-    #méthode pour augmenter son nombre de buts.
+
+    # méthode pour augmenter son nombre de buts.
     def ajouter_but(self, buts):
-        self.nb_but+=buts
+        self.nb_but += buts
