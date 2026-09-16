@@ -1,5 +1,5 @@
 #Connexion .py avec fichier .sql pour que .py lise le .sql et crée la base de données. 
-from connexion_db import get_connexion
+from docs.connexion_db import get_connexion
 
 #construire le path
 def creer_tables():
@@ -17,3 +17,6 @@ def creer_tables():
     conn.commit() 
     #ferme la connexion à la base de données
     conn.close()
+
+if __name__ == "__main__":
+       creer_tables()

@@ -1,4 +1,4 @@
-#Insertions table Equipe 
+-- Insertions table Equipe 
 CREATE TABLE IF NOT EXISTS Equipe (
     id_equipe INTEGER PRIMARY KEY AUTOINCREMENT,
     nom_equipe TEXT NOT NULL,
@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS Equipe (
     score INT DEFAULT 0
 );
 
-#Insertions table Joueur 
+-- Insertions table Joueur 
 CREATE TABLE IF NOT EXISTS Joueur (
     id_joueur INTEGER PRIMARY KEY AUTOINCREMENT,
     nom TEXT NOT NULL, 
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS Joueur (
     foreign key(id_equipe) REFERENCES Equipe(id_equipe)
 );
 
-#Insertions table Match
+-- Insertions table Match
 CREATE TABLE IF NOT EXISTS Match (
     id_match INTEGER PRIMARY KEY AUTOINCREMENT,
     id_equipe1 INT NOT NULL,
@@ -31,3 +31,4 @@ CREATE TABLE IF NOT EXISTS Match (
     foreign key(id_equipe2) REFERENCES Equipe(id_equipe)
     CHECK (id_equipe1 != id_equipe2) -- Ajout de la contrainte CHECK 
 );
+
