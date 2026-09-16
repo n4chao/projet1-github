@@ -3,7 +3,7 @@ from connexion_db import get_connexion
 
 #construire le path
 def creer_tables():
-    schema_path = "docs/schema.sql"
+    schema_path = "src/docs/schema.sql"
 
     #ouvre le fichier .sql et lit son contenu
     with open(schema_path, "r") as f:
@@ -17,5 +17,3 @@ def creer_tables():
     conn.commit() 
     #ferme la connexion à la base de données
     conn.close()
-
-creer_tables()
