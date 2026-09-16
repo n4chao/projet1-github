@@ -10,7 +10,7 @@ class Joueur:
         conn = get_connexion()
         cur = conn.cursor()
 
-       cur.execute(
+        cur.execute(
         """
         UPDATE Joueur
         SET id_equipe = ?
@@ -23,7 +23,7 @@ class Joueur:
     )
 
         conn.commit()
-       cur.close()
+        cur.close()
         conn.close()
 
     @staticmethod
