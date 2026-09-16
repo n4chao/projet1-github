@@ -23,7 +23,15 @@ venv\Scripts\activate
 ```bash
 source venv/bin/activate
 ```
-## Lancer le script ``main.py``
+
+## Installation et lancement de ``main.py``
+
+Installation du module ``dotenv``
+
+```bash
+pip install python-dotenv
+```
+
 Exécuter la commande suivante dans le terminal afin de lancer le script.
 
 ```bash
