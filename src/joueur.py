@@ -5,12 +5,12 @@ from src.equipe import Equipe
 class Joueur:
 
     
-        @staticmethod
-def ajouter_joueur_equipe(id_joueur, id_equipe):
-    conn = get_connexion()
-    cur = conn.cursor()
+    @staticmethod
+    def ajouter_joueur_equipe(id_joueur, id_equipe):
+        conn = get_connexion()
+        cur = conn.cursor()
 
-    cur.execute(
+       cur.execute(
         """
         UPDATE Joueur
         SET id_equipe = ?
@@ -22,9 +22,9 @@ def ajouter_joueur_equipe(id_joueur, id_equipe):
         )
     )
 
-    conn.commit()
-    cur.close()
-    conn.close()
+        conn.commit()
+       cur.close()
+        conn.close()
 
     @staticmethod
     def lister_par_equipe(id_equipe):
