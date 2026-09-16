@@ -18,3 +18,15 @@ CREATE TABLE Joueur (
     id_equipe INT,
     foreign key(id_equipe) REFERENCES Equipe(id_equipe)
 )
+
+#Insertions table Match
+CREATE TABLE Match (
+    id_match INT PRIMARY KEY AUTOINCREMENT,
+    id_equipe1 INT NOT NULL,
+    id_equipe2 INT NOT NULL,
+    score_equipe1 INT DEFAULT 0,
+    score_equipe2 INT DEFAULT 0,
+    match_termine BOOLEAN DEFAULT FALSE,
+    foreign key(id_equipe1) REFERENCES Equipe(id_equipe),
+    foreign key(id_equipe2) REFERENCES Equipe(id_equipe)
+    CHECK (id_equipe1 != id_equipe2) -- Ajout de la contrainte CHECK 
