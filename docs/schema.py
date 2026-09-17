@@ -1,9 +1,9 @@
 #Connexion .py avec fichier .sql pour que .py lise le .sql et crée la base de données. 
-from connexion_db import get_connexion
+from doc.connexion_db import get_connexion
 
 #construire le path
 def creer_tables():
-    schema_path = "src/docs/schema.sql"
+    schema_path = "docs/schema.sql"
 
     #ouvre le fichier .sql et lit son contenu
     with open(schema_path, "r") as f:
@@ -17,3 +17,6 @@ def creer_tables():
     conn.commit() 
     #ferme la connexion à la base de données
     conn.close()
+
+if __name__ == "__main__":
+       creer_tables()
