@@ -1,4 +1,4 @@
-from doc.connexion_db import get_connexion 
+from docs.connexion_db import get_connexion 
 
 conn = get_connexion()
 conn.execute("PRAGMA foreign_keys = ON")
