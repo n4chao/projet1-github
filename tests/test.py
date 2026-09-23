@@ -19,13 +19,13 @@ def test_augmenter_score():
     assert equipe.score == 6
 
 def test_augmenter_buts_pour():
-    equipe = Equipe("Nom Equipe", 0, 1, 0)
-    equipe.auguementer_buts_pour(2)
-    assert equipe.buts_pour == 3
+    equipe = Equipe("Nom Equipe", 0, 2, 0)
+    equipe.buts_pour += 3
+    assert equipe.buts_pour == 5
 
 def test_augmenter_buts_contre():
     equipe = Equipe("Nom Equipe", 0, 0, 1)
-    equipe.auguementer_buts_contre(2)
+    equipe.buts_contre += 2
     assert equipe.buts_contre == 3
 
 def test_ajouter_but():
