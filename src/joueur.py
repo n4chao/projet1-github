@@ -2,6 +2,27 @@ from docs.connexion_db import get_connexion
 from src.equipe import Equipe
 
 class Joueur:
+    @staticmethod
+    def ajouter_joueur(joueur):
+        conn = get_connexion()
+        cur = conn.cursor()
+        cur.execute(
+            """
+            INSERT INTO Joueur (nom, prenom, age, numero, nb_but)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                joueur.nom,
+                joueur.prenom,
+                joueur.age,
+                joueur.numero,
+                                joueur.nb_but
+            )
+        )
+
+        conn.commit()
+        cur.close()
+        conn.close()
 
     
     @staticmethod
@@ -61,7 +82,7 @@ class Joueur:
         self.age = age
         self.numero = numero
         self.equipe = equipe
-        self.nb_but = nb_but
+        self.nb_but = 0
 
         # placer le joueur dans une équipe
         def placer_dans_equipe(self, equipe):
