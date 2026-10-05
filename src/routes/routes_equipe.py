@@ -2,6 +2,22 @@ from flask import Blueprint, jsonify, request
 from src.equipe import Equipe
 equipe_bp = Blueprint("equipe", __name__) #initialise le blueprint
 #Conseil, ajoutez vos routes consernant les équipes dans ce fichier, en utilisant le même blueprint
+@equipe_bp.route("/equipe", methods=["GET"])
+def get_equipes():
+    resultat = Equipe.lister_equipe()
+    return jsonify(
+        [
+            {
+                "id_equipe": id_equipe,
+                "nom_equipe": equipe.nom_equipe,
+                "score": equipe.score,
+                "buts_pour": equipe.buts_pour,
+                "buts_contre": equipe.buts_contre
+            }
+            for id_equipe, equipe in resultat.items()
+        ]
+    ), 200
+
 @equipe_bp.route("/equipe/creer", methods=["POST"]) #route pour poster une équipe. Si vous voulez faire une route pour lister les equipes, vous pourriez faire: "/equipe/lister"
 def creer_equipe():
     donnees = request.get_json()
