@@ -17,3 +17,19 @@ def creer_joueur():
         "numero": joueur.numero,
         "nb_but": joueur.nb_but
     })
+
+@joueur_bp.route("/joueurs", methods=["GET"])
+def get_joueurs():
+    resultat = Joueur.lister_joueurs()
+    return jsonify(
+        [
+            {
+                "nom": joueur.nom,
+                "prenom": joueur.prenom,
+                "age": joueur.age,
+                "numero": joueur.numero,
+                "nb_but": joueur.nb_but
+            }
+            for joueur in resultat
+        ]
+    ), 200
