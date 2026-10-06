@@ -24,26 +24,26 @@ class Equipe:
             )
             for row in rows
         ]
-        @staticmethod
-        def obtenir_par_id(id_equipe):
-            conn = get_connexion()
-            cur = conn.cursor()
+    @staticmethod
+    def obtenir_par_id(id_equipe):
+        conn = get_connexion()
+        cur = conn.cursor()
 
-            cur.execute("SELECT * FROM Equipe WHERE id_equipe = ?", (id_equipe,))
-            row = cur.fetchone()
+        cur.execute("SELECT * FROM Equipe WHERE id_equipe = ?", (id_equipe,))
+        row = cur.fetchone()
 
-            cur.close()
-            conn.close()
+        cur.close()
+        conn.close()
 
-            if row:
-                return Equipe(
-                    row["nom_equipe"],
-                    row["score"],
-                    row["buts_pour"],
-                    row["buts_contre"]
-                )
-            else:
-                return None
+        if row:
+            return Equipe(
+                row["nom_equipe"],
+                row["score"],
+                row["buts_pour"],
+                row["buts_contre"]
+            )
+        else:
+            return None
     @staticmethod
     def classement():
         conn = get_connexion()
