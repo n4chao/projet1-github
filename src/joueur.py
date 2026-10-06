@@ -23,26 +23,26 @@ class Joueur:
         conn.commit()
         cur.close()
         conn.close()
-@staticmethod
-def lister_joueurs():
-    conn = get_connexion()
-    cur = conn.cursor()
-    cur.execute("SELECT * FROM Joueur")
-    rows = cur.fetchall()
-    cur.close()
-    conn.close()
+    @staticmethod
+    def lister_joueurs():
+        conn = get_connexion()
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM Joueur")
+        rows = cur.fetchall()
+        cur.close()
+        conn.close()
 
-    return [
-        Joueur(
-            row["nom"],
-            row["prenom"],
-            row["age"],
-            row["numero"],
-            row["equipe"],
-            row["nb_but"]
-        )
-        for row in rows
-    ]
+        return [
+            Joueur(
+                row["nom"],
+                row["prenom"],
+                row["age"],
+                row["numero"],
+                row["equipe"],
+                row["nb_but"]
+            )
+            for row in rows
+        ]
 
     @staticmethod
     def ajouter_joueur_equipe(id_joueur, id_equipe):
@@ -102,11 +102,3 @@ def lister_joueurs():
         self.numero = numero
         self.equipe = equipe
         self.nb_but = 0
-
-        # placer le joueur dans une équipe
-        def placer_dans_equipe(self, equipe):
-            self.equipe = equipe
-
-    # méthode pour augmenter son nombre de buts.
-    def ajouter_but(self, buts):
-        self.nb_but += buts
