@@ -44,7 +44,11 @@ def get_by_id(equipe_id):
         ]
     }), 200
 
+<<<<<<< HEAD
 from equipe import Equipe
+=======
+
+>>>>>>> b8286bde9773599dea0f6a1a5ebc3cb5291af8dd
 equipe_bp = Blueprint("equipe", __name__) #initialise le blueprint
 #Conseil, ajoutez vos routes consernant les équipes dans ce fichier, en utilisant le même blueprint
 @equipe_bp.route("/equipe/creer", methods=["POST"]) #route pour poster une équipe. Si vous voulez faire une route pour lister les equipes, vous pourriez faire: "/equipe/lister"
