@@ -10,12 +10,9 @@ def get_equipes():
         [
             {
                 "id_equipe": id_equipe,
-                "nom_equipe": equipe.nom_equipe,
-                "score": equipe.score,
-                "buts_pour": equipe.buts_pour,
-                "buts_contre": equipe.buts_contre
+                "nom_equipe": equipe.nom_equipe
             }
-            for id_equipe, equipe in resultat.items()
+                        for id_equipe, equipe in resultat.items()
         ]
     ), 200
 
@@ -29,9 +26,7 @@ def get_by_id(equipe_id):
     return jsonify({
         "id_equipe": equipe_id,
         "nom_equipe": equipe.nom_equipe,
-        "score": equipe.score,
-        "buts_pour": equipe.buts_pour,
-        "buts_contre": equipe.buts_contre,
+        
         "joueurs": [
             {
                 "nom": j.nom,
@@ -44,8 +39,6 @@ def get_by_id(equipe_id):
         ]
     }), 200
 
-
-equipe_bp = Blueprint("equipe", __name__) #initialise le blueprint
 #Conseil, ajoutez vos routes consernant les équipes dans ce fichier, en utilisant le même blueprint
 @equipe_bp.route("/equipe/creer", methods=["POST"]) #route pour poster une équipe. Si vous voulez faire une route pour lister les equipes, vous pourriez faire: "/equipe/lister"
 def creer_equipe():
