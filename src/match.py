@@ -1,4 +1,4 @@
-from src.equipe import Equipe
+from equipe import Equipe
 from docs.connexion_db import get_connexion
 class Match:
     @staticmethod

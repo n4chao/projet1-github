@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from src.joueur import Joueur
+from joueur import Joueur
 joueur_bp= Blueprint("joueur", __name__) #initialise le blueprint
 @joueur_bp.route("/joueur/creer", methods=["POST"]) 
 def creer_joueur():

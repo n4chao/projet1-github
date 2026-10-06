@@ -1,5 +1,5 @@
 from docs.connexion_db import get_connexion
-from src.equipe import Equipe
+from equipe import Equipe
 
 class Joueur:
     @staticmethod

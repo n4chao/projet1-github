@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
-from src.equipe import Equipe
+from equipe import Equipe
+from joueur import Joueur
 equipe_bp = Blueprint("equipe", __name__) #initialise le blueprint
 #Conseil, ajoutez vos routes consernant les équipes dans ce fichier, en utilisant le même blueprint
 @equipe_bp.route("/equipes", methods=["GET"])

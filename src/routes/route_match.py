@@ -1,8 +1,8 @@
 from flask import Blueprint, jsonify, request
-from src.match import Match
-route_match = Blueprint("route_match", __name__)
+from match import Match
+match_bp = Blueprint("route_match", __name__)
 
-@route_match.route("/match", methods=["POST"])
+@match_bp.route("/match", methods=["POST"])
 def creer_match():
     data = request.get_json()
     if not data:
