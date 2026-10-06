@@ -23,8 +23,27 @@ class Joueur:
         conn.commit()
         cur.close()
         conn.close()
+@staticmethod
+def lister_joueurs():
+    conn = get_connexion()
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM Joueur")
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
 
-    
+    return [
+        Joueur(
+            row["nom"],
+            row["prenom"],
+            row["age"],
+            row["numero"],
+            row["equipe"],
+            row["nb_but"]
+        )
+        for row in rows
+    ]
+
     @staticmethod
     def ajouter_joueur_equipe(id_joueur, id_equipe):
         conn = get_connexion()
