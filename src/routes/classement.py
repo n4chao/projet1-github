@@ -15,5 +15,5 @@ def get_classement(): #classement
     lignes = cur.fetchall()
     cur.close()
     conn.close()
-    return jsonify([dict(ligne) for ligne in lignes])
+    return jsonify([dict(ligne) for ligne in lignes]) 
 

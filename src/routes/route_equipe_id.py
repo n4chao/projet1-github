@@ -1,5 +1,4 @@
 from flask import Blueprint, jsonify, request
-from docs.connexion_db import get_connexion
 from src.equipe import Equipe
 
 equipe_bp = Blueprint("equipe", __name__) #initialise le blueprint
