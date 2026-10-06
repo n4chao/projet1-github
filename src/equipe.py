@@ -24,6 +24,32 @@ class Equipe:
             )
             for row in rows
         ]
+    @staticmethod
+    def obtenir_par_id(id_equipe):
+        conn = get_connexion()
+        cur = conn.cursor()
+
+        cur.execute("SELECT * FROM Equipe WHERE id_equipe = ?", (id_equipe,))
+        row = cur.fetchone()
+
+        cur.close()
+        conn.close()
+
+        if row:
+            return Equipe(
+                row["nom_equipe"],
+                row["score"],
+                row["buts_pour"],
+                row["buts_contre"]
+            )
+        else:
+            return None
+    @staticmethod
+    def classement():
+        conn = get_connexion()
+        cur = conn.cursor()
+        row=cur.execute("SELECT * FROM Equipe ORDER BY score DESC").fetchall()
+        return row
 
     @staticmethod
     def ajouter_equipe(equipe):
@@ -47,21 +73,30 @@ class Equipe:
         conn.commit()
         cur.close()
         conn.close()
+        #méthode pour augmenter les stats d'une équipe, c'est-à-dire le score, les buts pour et les buts contre. La mtéhode prendra deux aguments, la statistique et la valeur, en point, à ajouter.
+    @staticmethod
+    def augmenter_statistique(id_equipe: int, statistique: str, valeur: int):
+        conn = get_connexion()
+        cur = conn.cursor()
+        if statistique == "score":
+            cur.execute(
+                "UPDATE equipe SET score = score + ? WHERE id_equipe = ?",
+                    (valeur, id_equipe)
+                )
+        elif statistique == "buts_pour":
+                cur.execute("UPDATE equipe SET buts_pour = buts_pour + ? WHERE id_equipe = ?", (valeur, id_equipe))
+        elif statistique == "buts_contre":
+                cur.execute("UPDATE equipe SET buts_contre = buts_contre + ? WHERE id_equipe = ?",
+                        (valeur, id_equipe)
+                    )
+        else:
+                raise ValueError("Statistique invalide. Utilisez 'score', 'buts_pour' ou 'buts_contre'.")
+        conn.commit()
+        cur.close()
+        conn.close()
 
     def __init__(self, nom_equipe: str, score: int, buts_pour: int, buts_contre: int):
         self.nom_equipe = nom_equipe
-        self.score = score
-        self.buts_pour = buts_pour
-        self.buts_contre = buts_contre
-
-    # augmenter le score de l'équipe au classement
-    def augmenter_score(self, nb_point):
-        self.score += nb_point
-
-    # augmenter le nombre de buts pour
-    # et le nombre de buts contre
-    def augmenter_buts_pour(self, nb_buts):
-        self.buts_pour += nb_buts
-
-    def augmenter_buts_contre(self, nb_buts):
-        self.buts_contre += nb_buts
+        self.score = 0
+        self.buts_pour = 0
+        self.buts_contre = 0

@@ -1,4 +1,49 @@
 from flask import Blueprint, jsonify, request
+from equipe import Equipe
+from joueur import Joueur
+equipe_bp = Blueprint("equipe", __name__) #initialise le blueprint
+#Conseil, ajoutez vos routes consernant les équipes dans ce fichier, en utilisant le même blueprint
+@equipe_bp.route("/equipes", methods=["GET"])
+def get_equipes():
+    resultat = Equipe.lister_equipe()
+    return jsonify(
+        [
+            {
+                "id_equipe": id_equipe,
+                "nom_equipe": equipe.nom_equipe,
+                "score": equipe.score,
+                "buts_pour": equipe.buts_pour,
+                "buts_contre": equipe.buts_contre
+            }
+            for id_equipe, equipe in resultat.items()
+        ]
+    ), 200
+
+@equipe_bp.route("/equipes/<int:equipe_id>", methods=["GET"])
+def get_by_id(equipe_id):
+    equipe = Equipe.obtenir_par_id(equipe_id)
+    if equipe is None:
+        return jsonify({"erreur": "Équipe introuvable"}), 404
+
+    joueurs = Joueur.lister_par_equipe(equipe_id)
+    return jsonify({
+        "id_equipe": equipe_id,
+        "nom_equipe": equipe.nom_equipe,
+        "score": equipe.score,
+        "buts_pour": equipe.buts_pour,
+        "buts_contre": equipe.buts_contre,
+        "joueurs": [
+            {
+                "nom": j.nom,
+                "prenom": j.prenom,
+                "age": j.age,
+                "numero": j.numero,
+                "nb_but": j.nb_but
+            }
+            for j in joueurs
+        ]
+    }), 200
+
 from src.equipe import Equipe
 equipe_bp = Blueprint("equipe", __name__) #initialise le blueprint
 #Conseil, ajoutez vos routes consernant les équipes dans ce fichier, en utilisant le même blueprint
