@@ -113,6 +113,6 @@ class Equipe:
 
     def __init__(self, nom_equipe: str, score: int, buts_pour: int, buts_contre: int):
         self.nom_equipe = nom_equipe
-        self.score = 0
-        self.buts_pour = 0
-        self.buts_contre = 0
+        self.score = score 
+        self.buts_pour = buts_pour
+        self.buts_contre = buts_contre
