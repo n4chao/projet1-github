@@ -29,7 +29,7 @@ class Match:
         self.id_equipe2 = id_equipe2
         self.score_equipe1 = score_equipe1
         self.score_equipe2 = score_equipe2
-        self.match_termine = False
+        self.match_termine = match_termine
         if self.match_termine:
             self.resultat_match()
         else:
