@@ -39,10 +39,6 @@ def get_by_id(equipe_id):
         ]
     }), 200
 
-<<<<<<< HEAD
-
-=======
->>>>>>> mise_a_jour_route
 #Conseil, ajoutez vos routes consernant les équipes dans ce fichier, en utilisant le même blueprint
 @equipe_bp.route("/equipe/creer", methods=["POST"]) #route pour poster une équipe. Si vous voulez faire une route pour lister les equipes, vous pourriez faire: "/equipe/lister"
 def creer_equipe():
