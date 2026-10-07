@@ -12,7 +12,7 @@ def get_equipes():
                 "id_equipe": id_equipe,
                 "nom_equipe": equipe.nom_equipe
             }
-                        for id_equipe, equipe in resultat.items()
+                        for id_equipe, equipe in resultat
         ]
     ), 200
 
@@ -48,7 +48,7 @@ def creer_equipe():
     if not donnees["nom_equipe"]: #permet de vérifier si le nom de l'éqipe est vide. Les autres valeurs ne sont pas obligées d'être mentionnées, j'ai mis les valeurs par défaut à 0 pour pouvoir créer un objet sans les préciser obligatoirement.
         return jsonify({"erreur": "Le nom de l'équipe ne doit pas être vide."}), 400
     equipe=Equipe(donnees["nom_equipe"], donnees["score"], donnees["buts_pour"], donnees["buts_contre"]) # création de l'objet. SI vous comprenez, j'ai repris la logique de option.py
-    Equipe.creer_equipe(equipe)
+    Equipe.ajouter_equipe(equipe)
     return jsonify({
         "nom": equipe.nom_equipe,
         "score": equipe.score,
