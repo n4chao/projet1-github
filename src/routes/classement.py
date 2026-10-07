@@ -8,13 +8,9 @@ def get_classement():
     conn = get_connexion() 
     cur = conn.cursor()
     cur.execute(  """
-
-SELECT * FROM Equipe  
-
-"""  )
-
+    SELECT * FROM Equipe ORDER BY score DESC
+    """  )
     lignes = cur.fetchall()
-
     cur.close()
     conn.close()
     return jsonify([dict(ligne) for ligne in lignes])
