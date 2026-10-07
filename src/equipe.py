@@ -49,7 +49,18 @@ class Equipe:
         conn = get_connexion()
         cur = conn.cursor()
         row=cur.execute("SELECT * FROM Equipe ORDER BY score DESC").fetchall()
-        return row
+        cur.close()
+        conn.close()
+        #Faire en sorte que si deux équipes ont le même score, elles soient classées par le nombre de buts pour, puis par le nombre de buts contre.
+        for i in range(len(row)):
+            for j in range(i + 1, len(row)):
+                if row[i]["score"] == row[j]["score"]:
+                    if row[i]["buts_pour"] < row[j]["buts_pour"]:
+                        row[i], row[j] = row[j], row[i]
+                    elif row[i]["buts_pour"] == row[j]["buts_pour"]:
+                        if row[i]["buts_contre"] > row[j]["buts_contre"]:
+                            row[i], row[j] = row[j], row[i]
+            return row
 
     @staticmethod
     def ajouter_equipe(equipe):
