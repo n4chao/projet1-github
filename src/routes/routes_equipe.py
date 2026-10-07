@@ -79,3 +79,4 @@ def get_equipe_stats(id):
         "buts_pour": equipe.buts_pour,
         "buts_contre": equipe.buts_contre
     }), 200 
+
