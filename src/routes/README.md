@@ -41,3 +41,10 @@ Par la suite, ouvrir votre navigateur à http://127.0.0.1:5000 , vous devriez vo
 
 Afin de quitter, cliquer CTRL+C
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+
+=======
+>>>>>>> fcd33cce6d6da6bf3fa8b4784cfe753c6f1752a0
+>>>>>>> mise_a_jour_route

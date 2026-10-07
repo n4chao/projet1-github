@@ -48,8 +48,24 @@ class Equipe:
     def classement():
         conn = get_connexion()
         cur = conn.cursor()
-        row=cur.execute("SELECT * FROM Equipe ORDER BY score DESC").fetchall()
-        return row
+        cur.execute("""
+        SELECT * FROM Equipe ORDER BY score DESC
+        """)
+        row = cur.fetchall()
+        cur.close()
+        conn.close() 
+        return jsonify([dict(row) for row in rows])
+
+        #Faire en sorte que si deux équipes ont le même score, elles soient classées par le nombre de buts pour, puis par le nombre de buts contre.
+        for i in range(len(row)):
+            for j in range(i + 1, len(row)):
+                if row[i]["score"] == row[j]["score"]:
+                    if row[i]["buts_pour"] < row[j]["buts_pour"]:
+                        row[i], row[j] = row[j], row[i]
+                    elif row[i]["buts_pour"] == row[j]["buts_pour"]:
+                        if row[i]["buts_contre"] > row[j]["buts_contre"]:
+                            row[i], row[j] = row[j], row[i]
+            return row
 
     @staticmethod
     def ajouter_equipe(equipe):
@@ -97,6 +113,6 @@ class Equipe:
 
     def __init__(self, nom_equipe: str, score: int, buts_pour: int, buts_contre: int):
         self.nom_equipe = nom_equipe
-        self.score = 0
-        self.buts_pour = 0
-        self.buts_contre = 0
+        self.score = score 
+        self.buts_pour = buts_pour
+        self.buts_contre = buts_contre
