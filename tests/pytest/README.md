@@ -28,7 +28,7 @@ pip install pytest
 ```
 Lancer le fichier de test :
 ```bash
-python -m pytest .\tests\test.py 
+python -m pytest .\tests\pytest\test.py
 ```
 ou
 ```bash
