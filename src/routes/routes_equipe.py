@@ -44,8 +44,7 @@ def get_by_id(equipe_id):
         ]
     }), 200
 
-from src.equipe import Equipe
-equipe_bp = Blueprint("equipe", __name__) #initialise le blueprint
+
 #Conseil, ajoutez vos routes consernant les équipes dans ce fichier, en utilisant le même blueprint
 @equipe_bp.route("/equipe/creer", methods=["POST"]) #route pour poster une équipe. Si vous voulez faire une route pour lister les equipes, vous pourriez faire: "/equipe/lister"
 def creer_equipe():
@@ -63,10 +62,6 @@ def creer_equipe():
         "buts_contre": equipe.buts_contre
     })
 
-from flask import Blueprint, jsonify, request
-from src.equipe import Equipe
-equipe_bp = Blueprint("equipe", __name__) #initialise le blueprint
-#Conseil, ajoutez vos routes consernant les équipes dans ce fichier, en utilisant le même blueprint
 @equipe_bp.route("/equipes/<id>/stats", methods=["GET"])
 def get_equipe_stats(id):
     equipe = Equipe.obtenir_par_id(id) 
@@ -79,4 +74,3 @@ def get_equipe_stats(id):
         "buts_pour": equipe.buts_pour,
         "buts_contre": equipe.buts_contre
     }), 200 
-
