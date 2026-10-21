@@ -30,10 +30,7 @@ class Match:
         self.score_equipe1 = score_equipe1
         self.score_equipe2 = score_equipe2
         self.match_termine = match_termine
-        if self.match_termine:
-            self.resultat_match()
-        else:
-            print("Le match n'est pas terminé, impossible de déterminer le résultat")
+
     def resultat_match(self):
         # déterminer le résultat et auguementer les scores des équipes en conséquence
         if self.score_equipe1 > self.score_equipe2:
