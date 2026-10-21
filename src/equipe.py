@@ -54,7 +54,6 @@ class Equipe:
         row = cur.fetchall()
         cur.close()
         conn.close() 
-        return jsonify([dict(row) for row in rows])
 
         #Faire en sorte que si deux équipes ont le même score, elles soient classées par le nombre de buts pour, puis par le nombre de buts contre.
         for i in range(len(row)):
