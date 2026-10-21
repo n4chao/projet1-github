@@ -17,5 +17,8 @@ def creer_match():
         match_termine=data["match_termine"]
     )
     Match.creer_match(match)
-    match.resultat_match()  # Appel de la méthode pour déterminer le résultat du match et mettre à jour les statistiques des équipes
+    if data["match_termine"]:
+        match.resultat_match()
+    else:
+        print("Le match n'est pas terminé, impossible de déterminer le résultat")
     return jsonify({"message": "Match créé avec succès"}), 201
