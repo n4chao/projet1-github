@@ -49,12 +49,11 @@ class Equipe:
         conn = get_connexion()
         cur = conn.cursor()
         cur.execute("""
-        SELECT * FROM Equipe ORDER BY score DESC
-        """)
+        SELECT * FROM Equipe ORDER BY score DESC 
+        """) #trier les lignes par score 
         row = cur.fetchall()
         cur.close()
-        conn.close() 
-        return jsonify([dict(row) for row in rows])
+        conn.close()
 
         #Faire en sorte que si deux équipes ont le même score, elles soient classées par le nombre de buts pour, puis par le nombre de buts contre.
         for i in range(len(row)):
