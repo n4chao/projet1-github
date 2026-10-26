@@ -37,6 +37,7 @@ def get_matchs():
         self.score_equipe1 = score_equipe1
         self.score_equipe2 = score_equipe2
         self.match_termine = match_termine
+
     def resultat_match(self):
         # déterminer le résultat et auguementer les scores des équipes en conséquence
         if self.score_equipe1 > self.score_equipe2:

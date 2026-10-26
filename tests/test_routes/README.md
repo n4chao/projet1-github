@@ -252,7 +252,7 @@ Les équipes sont retournées selon leur classement
 Exemple de création d'un match entre les équipes `1` et `2` :
 
 ``` powershell
-'{"id_equipe1": 1, "id_equipe2": 2, "score_equipe1": 5, "score_equipe2": 3, "match_termine": true}' | curl.exe -X POST "http://127.0.0.1:5000/match/creer" -H "Content-Type: application/json" -d "@-"
+'{"id_equipe1": 1, "id_equipe2": 2, "score_equipe1": 5, "score_equipe2": 3, "match_termine": true}' | curl.exe -X POST "http://127.0.0.1:5000/match" -H "Content-Type: application/json" -d "@-"  
 ```
 
 ### Exemple de réponse
