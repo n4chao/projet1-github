@@ -22,3 +22,17 @@ def creer_match():
     else:
         print("Le match n'est pas terminé, impossible de déterminer le résultat")
     return jsonify({"message": "Match créé avec succès"}), 201
+@match_bp.route("/matchs", methods=["GET"])
+def get_matchs():
+    matchs = Match.get_matchs()
+    return jsonify([
+        {
+            "id_match": row["id_match"],
+            "id_equipe1": row["id_equipe1"],
+            "id_equipe2": row["id_equipe2"],
+            "score_equipe1": row["score_equipe1"],
+            "score_equipe2": row["score_equipe2"],
+            "match_termine": bool(row["match_termine"])
+        }
+        for row in matchs
+    ])
