@@ -1,0 +1,27 @@
+/*Balise <body>*/
+body {
+    color: black;
+    background-color: white;
+}
+
+/*Balise <navbar>*/
+.navbar {
+    background-color: rgb(220, 87, 20);
+    display: flex; /* Alignement des barre à l'horizontale */
+    gap: 20px; /*espacement entre les barres*/
+    padding: 10px; /*espace entre le texte des barres et les bords*/
+}
+
+/*Balise <a>*/
+a {
+    color:black;
+    text-decoration: none;  /*Retire le soulignement par défaut des liens*/
+    padding: 5px;  /*espace entre le texte des barres et les bords*/
+}
+
+/*Balise <main>*/
+main {
+    max-width: 1024px;  /*Largeur maximale de la page est de 1024px*/
+    margin: 20px; /*Espacement entre l'affichage du contenu <main> et celui des autres balises*/
+    padding: 10px; /*Espace entre le texte de la balise et ses bords/paroies*/
+}
