@@ -104,7 +104,22 @@ curl.exe "http://127.0.0.1:5000/equipes"
 ]
 ```
 
+## Voir les stats d'une equipe
 
+```bash
+curl.exe http://127.0.0.1:5000/equipes/3/stats
+````
+### Exemple de réponse
+
+```json
+{
+  "buts_contre": 12,
+  "buts_pour": 30,
+  "id_equipe": "3",
+  "nom_equipe": "Les Aigles",
+  "score": 25
+}
+````
 
 
 # Joueurs
@@ -186,7 +201,7 @@ curl.exe "http://127.0.0.1:5000/equipes/2/joueurs"
 ]
 ```
 
-## Ajouter un joueur à une équipe
+<!-- ## Ajouter un joueur à une équipe
 
 ## POST `/joueur/<id_joueur>/equipe/<id_equipe>`
 
@@ -209,7 +224,7 @@ On peut ensuite vérifier:
 ``` powershell
 curl.exe "http://127.0.0.1:5000/equipes/2/joueurs"
 ```
-
+-->
 
 # Classement
 
@@ -252,7 +267,7 @@ Les équipes sont retournées selon leur classement
 Exemple de création d'un match entre les équipes `1` et `2` :
 
 ``` powershell
-'{"id_equipe1": 1, "id_equipe2": 2, "score_equipe1": 5, "score_equipe2": 3, "match_termine": true}' | curl.exe -X POST "http://127.0.0.1:5000/match/creer" -H "Content-Type: application/json" -d "@-"
+'{"id_equipe1": 1, "id_equipe2": 2, "score_equipe1": 5, "score_equipe2": 3, "match_termine": true}' | curl.exe -X POST "http://127.0.0.1:5000/match" -H "Content-Type: application/json" -d "@-"
 ```
 
 ### Exemple de réponse
@@ -267,30 +282,6 @@ Exemple de création d'un match entre les équipes `1` et `2` :
     "match_termine": true
 }
 ```
-
-## Obtenir un match
-
-### GET `/matchs/<id>`
-
-Pour obtenir le match `1` :
-
-``` powershell
-curl.exe "http://127.0.0.1:5000/matchs/1"
-```
-
-### Exemple de réponse
-
-``` json
-{
-    "id_match": 1,
-    "id_equipe1": 1,
-    "id_equipe2": 2,
-    "score_equipe1": 5,
-    "score_equipe2": 3,
-    "match_termine": true
-}
-```
-
 
 
 # Résumé des routes
@@ -317,5 +308,3 @@ curl.exe "http://127.0.0.1:5000/matchs/1"
 
   `POST`                  `/match/creer`                             Créer un match
 
-
-  `GET`                   `/matchs/<id>`                             Obtenir un match
