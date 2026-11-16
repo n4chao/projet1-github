@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail de l'équipe</title>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="classement.html">Classement</a>
+        <a href="equipes.html">Equipes</a>
+        <a href="matchs.html">Matchs</a>
+        <a href="admin.html">Administration</a>
+        <a href="index.html">Accueil</a>
+    </nav>
+
+    <main>
+
+        <h1 id="nom-equipe">Détail de l'équipe</h1>
+
+        <p>
+            <a href="equipes.html">Retour à la liste des équipes</a>
+        </p>
+
+        <div id="contenu-equipe">
+            <p>Chargement de l'équipe...</p>
+        </div>
+
+        <p id="message-erreur" role="alert"></p>
+
+    </main>
+
+
+    <script type="module">
+
+        import {
+            getEquipeParId,
+            getJoueursParEquipe
+        } from "./js/api.js";
+
+
+        // Récupérer l'id dans l'URL
+        const params = new URLSearchParams(window.location.search);
+
+        const id = params.get("id");
+
+
+        const nomEquipe = document.getElementById("nom-equipe");
+
+        const contenu = document.getElementById("contenu-equipe");
+
+        const messageErreur = document.getElementById("message-erreur");
+
+
+        // Afficher un message d'erreur
+        function afficherErreur(message) {
+
+            nomEquipe.textContent = "Équipe introuvable";
+
+            contenu.replaceChildren();
+
+            messageErreur.textContent = message;
+
+        }
+
+
+        // Afficher les informations de l'équipe
+        async function afficherEquipe() {
+
+            // Vérifier si l'id est valide
+            if (!id || !/^\d+$/.test(id) || Number(id) < 1) {
+
+                afficherErreur("L'identifiant de l'équipe est invalide.");
+
+                return;
+            }
+
+
+            try {
+
+                // Récupérer l'équipe
+                const equipe = await getEquipeParId(id);
+
+                nomEquipe.textContent = equipe.nom_equipe;
+
+
+                // Récupérer les joueurs de cette équipe
+                const joueurs = await getJoueursParEquipe(id);
+
+
+                contenu.replaceChildren();
+
+
+                // Titre de la section joueurs
+                const titreJoueurs = document.createElement("h2");
+
+                titreJoueurs.textContent = "Joueurs";
+
+                contenu.appendChild(titreJoueurs);
+
+
+                // Vérifier si l'équipe possède des joueurs
+                if (joueurs.length === 0) {
+
+                    const aucun = document.createElement("p");
+
+                    aucun.textContent = "Aucun joueur dans cette équipe.";
+
+                    contenu.appendChild(aucun);
+
+                    return;
+                }
+
+
+                // Créer la liste des joueurs
+                const liste = document.createElement("ul");
+
+
+                joueurs.forEach(joueur => {
+
+                    const item = document.createElement("li");
+
+                    item.textContent =
+                        `#${joueur.numero ?? "—"} - ${joueur.prenom} ${joueur.nom} | Âge : ${joueur.age ?? "—"} | Buts : ${joueur.nb_but ?? 0}`;
+
+                    liste.appendChild(item);
+
+                });
+
+
+                contenu.appendChild(liste);
+
+
+            } catch (erreur) {
+
+                afficherErreur(
+                    erreur.message || "Impossible de charger les détails de l'équipe."
+                );
+
+            }
+
+        }
+
+
+        afficherEquipe();
+
+    </script>
+
+</body>
+</html>
