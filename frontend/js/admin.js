@@ -8,10 +8,10 @@ import {
 
 // Charger les équipes dans les listes déroulantes
 async function chargerEquipes() {
-    const equipes = await get_equipe();
+    const equipes = await getEquipes();
 
-    const selectJoueur = document.getElementById("select-equipe-joueur");
-    const selectDomicile = document.getElementById("equipe-domicile");
+    const selectJoueur = document.ElementById("select-equipe-joueur");
+    const selectDomicile = document.getElegetmentById("equipe-domicile");
     const selectVisiteur = document.getElementById("equipe-visiteur");
 
     [selectJoueur, selectDomicile, selectVisiteur].forEach(select => {
