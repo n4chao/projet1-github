@@ -111,36 +111,6 @@ class Equipe:
         cur.close()
         conn.close()
 
-
-    
-    @staticmethod
-    def ajouter_equipe(equipe):
-        conn = get_connexion()
-        conn.execute("PRAGMA foreign_keys = ON")
-        cur = conn.cursor()
-
-        cur.execute(
-            """
-            INSERT INTO equipe (nom_equipe, buts_pour, buts_contre, score)
-            VALUES (?, ?, ?, ?)
-            """,
-            (
-                equipe.nom_equipe,
-                equipe.buts_pour,
-                equipe.buts_contre,
-                equipe.score
-            )
-        )
-
-        id_equipe = cur.lastrowid
-
-        conn.commit()
-        cur.close()
-        conn.close()
-
-        return id_equipe
-
-
     def __init__(self, nom_equipe: str, score: int, buts_pour: int, buts_contre: int):
         self.nom_equipe = nom_equipe
         self.score = score 

@@ -1,30 +1,35 @@
+
 import {
-    get_equipe,
-    ajouter_equipe,
-    ajouter_joueur,
-    ajouter_joueur_equipe,
-    ajouter_match
+    getEquipes,
+    postEquipe,
+    postJoueur,
+    postMatch
 } from "./api.js";
 
 // Charger les équipes dans les listes déroulantes
 async function chargerEquipes() {
-    const equipes = await getEquipes();
+    try {
+        const equipes = await getEquipes();
 
-    const selectJoueur = document.ElementById("select-equipe-joueur");
-    const selectDomicile = document.getElegetmentById("equipe-domicile");
-    const selectVisiteur = document.getElementById("equipe-visiteur");
+        const selectJoueur = document.getElementById("select-equipe-joueur");
+        const selectDomicile = document.getElementById("equipe-domicile");
+        const selectVisiteur = document.getElementById("equipe-visiteur");
 
-    [selectJoueur, selectDomicile, selectVisiteur].forEach(select => {
-        select.innerHTML = '<option value="">-- Sélectionner une équipe --</option>';
+        [selectJoueur, selectDomicile, selectVisiteur].forEach(select => {
+            select.innerHTML = '<option value="">-- Sélectionner une équipe --</option>';
 
-        equipes.forEach(equipe => {
-            const option = document.createElement("option");
-            option.value = equipe.id_equipe;
-            option.textContent = equipe.nom_equipe;
+            equipes.forEach(equipe => {
+                const option = document.createElement("option");
+                option.value = equipe.id_equipe;
+                option.textContent = equipe.nom_equipe;
 
-            select.appendChild(option);
+                select.appendChild(option);
+            });
         });
-    });
+
+    } catch (erreur) {
+        console.error("Erreur lors du chargement des équipes :", erreur);
+    }
 }
 
 
@@ -38,12 +43,7 @@ document.getElementById("form-create-equipe").addEventListener("submit", async (
     const buts_contre = Number(document.getElementById("but_contre").value);
 
     try {
-        await ajouter_equipe({
-            nom_equipe: nom,
-            score: score,
-            buts_pour: buts_pour,
-            buts_contre: buts_contre
-        });
+        await postEquipe(nom, score, buts_pour, buts_contre);
 
         document.getElementById("message-equipe").textContent =
             "Équipe créée avec succès.";
@@ -55,6 +55,7 @@ document.getElementById("form-create-equipe").addEventListener("submit", async (
     } catch (erreur) {
         document.getElementById("message-equipe").textContent =
             "Erreur lors de la création de l'équipe.";
+
         console.error(erreur);
     }
 });
@@ -68,22 +69,10 @@ document.getElementById("form-create-joueur").addEventListener("submit", async (
     const nom = document.getElementById("nom-joueur").value;
     const prenom = document.getElementById("prenom-joueur").value;
     const age = Number(document.getElementById("age").value);
-    const num_jersey = Number(document.getElementById("num-jersey").value);
+    const numero = Number(document.getElementById("num-jersey").value);
 
     try {
-        // Créer le joueur
-        const joueur = await ajouter_joueur({
-            nom: nom,
-            prenom: prenom,
-            age: age,
-            numero: num_jersey
-        });
-
-        // Récupérer son identifiant
-        const id_joueur = joueur.id_joueur;
-
-        // Associer le joueur à son équipe
-        await ajouter_joueur_equipe(id_joueur, id_equipe);
+        await postJoueur(nom, prenom, age, numero, id_equipe);
 
         document.getElementById("message-joueur").textContent =
             "Joueur ajouté avec succès.";
@@ -93,6 +82,7 @@ document.getElementById("form-create-joueur").addEventListener("submit", async (
     } catch (erreur) {
         document.getElementById("message-joueur").textContent =
             "Erreur lors de l'ajout du joueur.";
+
         console.error(erreur);
     }
 });
@@ -109,13 +99,13 @@ document.getElementById("form-create-match").addEventListener("submit", async (e
     const score_equipe2 = Number(document.getElementById("score-visiteur").value);
 
     try {
-        await ajouter_match({
-            id_equipe1: id_equipe1,
-            id_equipe2: id_equipe2,
-            score_equipe1: score_equipe1,
-            score_equipe2: score_equipe2,
-            match_termine: true
-        });
+        await postMatch(
+            id_equipe1,
+            id_equipe2,
+            score_equipe1,
+            score_equipe2,
+            true
+        );
 
         document.getElementById("message-match").textContent =
             "Match enregistré avec succès.";
