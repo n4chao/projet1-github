@@ -1,12 +1,15 @@
 /*Balise <body>*/
 body {
     color: black;
-    background-color: white;
+    background-color: #9EC8EA;
+    font-family: serif;
+    font-size: medium;
 }
+
 
 /*Balise <navbar>*/
 .navbar {
-    background-color: rgb(220, 87, 20);
+    background-color: #2D88D2;
     display: flex; /* Alignement des barre à l'horizontale */
     gap: 20px; /*espacement entre les barres*/
     padding: 10px; /*espace entre le texte des barres et les bords*/
@@ -16,6 +19,14 @@ body {
 .nav-links {
     display: flex;
     gap: 20px;
+}
+
+.banniere-img {
+    max-width: 100%;
+    height: auto;
+    display: grid;
+    margin: 0;
+    place-items: center;
 }
 
 /*Balise <a>*/
@@ -36,4 +47,10 @@ main {
 .logo img {
     height: 70px;
     display: block;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    font-family: sans-serif;
 }
