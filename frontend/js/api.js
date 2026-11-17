@@ -5,10 +5,23 @@ async function getEquipes() {
 	const response = await fetch(`${API_URL}/equipes`);
 	return await response.json();
 }
+
 async function getEquipeParId(id) {
-	const response = await fetch(`${API_URL}/equipes/${id}`);
-	return await response.json();
+    const response = await fetch(`${API_URL}/equipes/${id}`);
+    if (!response.ok) {
+        throw new Error("Équipe introuvable.");
+    }
+    return await response.json();
+}	
+
+async function getJoueursParEquipe(id) {
+    const response = await fetch(`${API_URL}/equipes/${id}/joueurs`);
+    if (!response.ok) {
+        throw new Error("Impossible de charger les joueurs de l'équipe.");
+    }
+    return await response.json();
 }
+
 async function getClassement() {
 	const response = await fetch(`${API_URL}/classement`);
 	return await response.json();
@@ -39,6 +52,8 @@ async function postMatch(
 	});
 	return await response.json();
 }
+
+
 async function postEquipe(nom_equipe, score, buts_pour, buts_contre) {
 	const response = await fetch(`${API_URL}/equipe/creer`, {
 		method: "POST",
@@ -73,6 +88,7 @@ async function postJoueur(nom, prenom, age, numero, id_equipe) {
 export {
     getEquipes,
     getEquipeParId,
+    getJoueursParEquipe,
     getClassement,
     getMatchs,
     postMatch,
