@@ -1,266 +1,135 @@
+import {
+    get_equipe,
+    ajouter_equipe,
+    ajouter_joueur,
+    ajouter_joueur_equipe,
+    ajouter_match
+} from "./api.js";
 
-import { API_URL } from "./api.js";
-
-// Formulaires
-const formEquipe = document.getElementById("form-create-equipe");
-const formJoueur = document.getElementById("form-create-joueur");
-const formMatch = document.getElementById("form-create-match");
-
-// Listes déroulantes
-const selectEquipeJoueur = document.getElementById("select-equipe-joueur");
-const selectEquipeDomicile = document.getElementById("equipe-domicile");
-const selectEquipeVisiteur = document.getElementById("equipe-visiteur");
-
-// Messages
-const messageEquipe = document.getElementById("message-equipe");
-const messageJoueur = document.getElementById("message-joueur");
-const messageMatch = document.getElementById("message-match");
-
-
-// Afficher un message
-function afficherMessage(element, message, succes = true) {
-    element.textContent = message;
-    element.style.color = succes ? "green" : "red";
-}
-
-
-// Fonction générale pour communiquer avec Flask
-async function requeteAPI(url, options = {}) {
-    const response = await fetch(url, {
-        ...options,
-        cache: "no-store"
-    });
-
-    const donnees = await response.json();
-
-    if (!response.ok) {
-        throw new Error(
-            donnees.erreur || donnees.message || "Une erreur est survenue."
-        );
-    }
-
-    return donnees;
-}
-
-
-// ger les équipes dans les trois listes
-
+// Charger les équipes dans les listes déroulantes
 async function chargerEquipes() {
-    try {
-        const equipes = await requeteAPI(`${API_URL}/equipes`);
+    const equipes = await get_equipe();
 
-        if (!Array.isArray(equipes)) {
-            throw new Error("La réponse de l'API n'est pas une liste.");
-        }
+    const selectJoueur = document.getElementById("select-equipe-joueur");
+    const selectDomicile = document.getElementById("equipe-domicile");
+    const selectVisiteur = document.getElementById("equipe-visiteur");
 
-        const listes = [
-            selectEquipeJoueur,
-            selectEquipeDomicile,
-            selectEquipeVisiteur
-        ];
+    [selectJoueur, selectDomicile, selectVisiteur].forEach(select => {
+        select.innerHTML = '<option value="">-- Sélectionner une équipe --</option>';
 
-        listes.forEach(liste => {
-            liste.replaceChildren();
-
+        equipes.forEach(equipe => {
             const option = document.createElement("option");
-            option.value = "";
-            option.textContent = "-- Sélectionner une équipe --";
+            option.value = equipe.id_equipe;
+            option.textContent = equipe.nom_equipe;
 
-            liste.appendChild(option);
-
-            equipes.forEach(equipe => {
-                const option = document.createElement("option");
-
-                option.value = equipe.id_equipe;
-                option.textContent = equipe.nom_equipe;
-
-                liste.appendChild(option);
-            });
+            select.appendChild(option);
         });
-
-        console.log("Équipes chargées :", equipes);
-
-    } catch (erreur) {
-        console.error("Erreur chargement équipes :", erreur);
-
-        afficherMessage(
-            messageEquipe,
-            "Impossible de charger les équipes : " + erreur.message,
-            false
-        );
-    }
+    });
 }
 
 
-
-// ==========================================
-// FORMULAIRE 1 : CRÉER UNE ÉQUIPE
-// ==========================================
-
-
-formEquipe.addEventListener("submit", async (event) => {
+// Créer une équipe
+document.getElementById("form-create-equipe").addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const nom = document.getElementById("nom-equipe").value.trim();
-
-    if (!nom) {
-        afficherMessage(
-            messageEquipe,
-            "Veuillez entrer un nom d'équipe.",
-            false
-        );
-        return;
-    }
+    const nom = document.getElementById("nom-equipe").value;
+    const score = Number(document.getElementById("score").value);
+    const buts_pour = Number(document.getElementById("but_pour").value);
+    const buts_contre = Number(document.getElementById("but_contre").value);
 
     try {
-        const donnees = await requeteAPI(`${API_URL}/equipe/creer`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                nom_equipe: nom,
-                score: 0,
-                buts_pour: 0,
-                buts_contre: 0
-            })
+        await ajouter_equipe({
+            nom_equipe: nom,
+            score: score,
+            buts_pour: buts_pour,
+            buts_contre: buts_contre
         });
 
-        formEquipe.reset();
+        document.getElementById("message-equipe").textContent =
+            "Équipe créée avec succès.";
 
-        // Recharger les équipes dans les listes déroulantes
+        event.target.reset();
+
         await chargerEquipes();
 
-        afficherMessage(
-            messageEquipe,
-            "Équipe créée avec succès !"
-        );
-
     } catch (erreur) {
-        console.error("Erreur création équipe :", erreur);
-
-        afficherMessage(
-            messageEquipe,
-            erreur.message,
-            false
-        );
+        document.getElementById("message-equipe").textContent =
+            "Erreur lors de la création de l'équipe.";
+        console.error(erreur);
     }
 });
 
 
-
-// ==========================================
-// FORMULAIRE 2 : AJOUTER UN JOUEUR
-// ==========================================
-
-formJoueur.addEventListener("submit", async (event) => {
+// Ajouter un joueur
+document.getElementById("form-create-joueur").addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const equipeId = selectEquipeJoueur.value;
-    const nom = document.getElementById("nom-joueur").value.trim();
-
-    if (!equipeId || !nom) {
-        afficherMessage(
-            messageJoueur,
-            "Veuillez sélectionner une équipe et entrer un nom.",
-            false
-        );
-        return;
-    }
+    const id_equipe = Number(document.getElementById("select-equipe-joueur").value);
+    const nom = document.getElementById("nom-joueur").value;
+    const prenom = document.getElementById("prenom-joueur").value;
+    const age = Number(document.getElementById("age").value);
+    const num_jersey = Number(document.getElementById("num-jersey").value);
 
     try {
-        const donnees = await requeteAPI(
-            `${API_URL}/equipes/${equipeId}/joueurs`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    nom: nom
-                })
-            }
-        );
-
-        formJoueur.reset();
-
-        afficherMessage(
-            messageJoueur,
-            donnees.message || "Joueur ajouté avec succès !"
-        );
-
-    } catch (erreur) {
-        afficherMessage(messageJoueur, erreur.message, false);
-    }
-});
-
-
-// ==========================================
-// FORMULAIRE 3 : ENREGISTRER UN MATCH
-// ==========================================
-
-formMatch.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const equipeDomicile = selectEquipeDomicile.value;
-    const equipeVisiteur = selectEquipeVisiteur.value;
-
-    const scoreDomicile = document.getElementById("score-domicile").value;
-    const scoreVisiteur = document.getElementById("score-visiteur").value;
-
-    if (
-        !equipeDomicile ||
-        !equipeVisiteur ||
-        scoreDomicile === "" ||
-        scoreVisiteur === ""
-    ) {
-        afficherMessage(
-            messageMatch,
-            "Veuillez remplir tous les champs.",
-            false
-        );
-        return;
-    }
-
-    if (equipeDomicile === equipeVisiteur) {
-        afficherMessage(
-            messageMatch,
-            "Une équipe ne peut pas jouer contre elle-même.",
-            false
-        );
-        return;
-    }
-
-    try {
-        const donnees = await requeteAPI(`${API_URL}/matchs`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                id_equipe1: Number(equipeDomicile),
-                id_equipe2: Number(equipeVisiteur),
-                score_equipe1: Number(scoreDomicile),
-                score_equipe2: Number(scoreVisiteur),
-                match_termine: true
-            })
+        // Créer le joueur
+        const joueur = await ajouter_joueur({
+            nom: nom,
+            prenom: prenom,
+            age: age,
+            numero: num_jersey
         });
 
-        formMatch.reset();
+        // Récupérer son identifiant
+        const id_joueur = joueur.id_joueur;
 
-        afficherMessage(
-            messageMatch,
-            donnees.message || "Match enregistré avec succès !"
-        );
+        // Associer le joueur à son équipe
+        await ajouter_joueur_equipe(id_joueur, id_equipe);
+
+        document.getElementById("message-joueur").textContent =
+            "Joueur ajouté avec succès.";
+
+        event.target.reset();
 
     } catch (erreur) {
-        afficherMessage(messageMatch, erreur.message, false);
+        document.getElementById("message-joueur").textContent =
+            "Erreur lors de l'ajout du joueur.";
+        console.error(erreur);
     }
 });
 
 
-// ==========================================
-// CHARGEMENT INITIAL
-// ==========================================
+// Enregistrer un match
+document.getElementById("form-create-match").addEventListener("submit", async (event) => {
+    event.preventDefault();
 
+    const id_equipe1 = Number(document.getElementById("equipe-domicile").value);
+    const id_equipe2 = Number(document.getElementById("equipe-visiteur").value);
+
+    const score_equipe1 = Number(document.getElementById("score-domicile").value);
+    const score_equipe2 = Number(document.getElementById("score-visiteur").value);
+
+    try {
+        await ajouter_match({
+            id_equipe1: id_equipe1,
+            id_equipe2: id_equipe2,
+            score_equipe1: score_equipe1,
+            score_equipe2: score_equipe2,
+            match_termine: true
+        });
+
+        document.getElementById("message-match").textContent =
+            "Match enregistré avec succès.";
+
+        event.target.reset();
+
+    } catch (erreur) {
+        document.getElementById("message-match").textContent =
+            "Erreur lors de l'enregistrement du match.";
+
+        console.error(erreur);
+    }
+});
+
+
+// Charger les équipes au démarrage
 chargerEquipes();
