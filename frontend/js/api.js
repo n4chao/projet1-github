@@ -70,11 +70,12 @@ async function postJoueur(nom, prenom, age, numero, id_equipe) {
 	});
 	return await response.json();
 }
-module.exports = {
+export {
 	getEquipes,
-	getEquipeParId, getClassement,
+	getEquipeParId,
+	getClassement,
 	getMatchs,
 	postMatch,
 	postEquipe,
-	postJoueur
+	postJoueur,
 };
