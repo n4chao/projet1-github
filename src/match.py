@@ -23,6 +23,15 @@ class Match:
         cur.close()
         conn.close()
 
+    @staticmethod
+    def lister_matchs():
+        conn = get_connexion()
+        cur = conn.cursor()
+        cur.execute("SELECT * FROM match")
+        rows = cur.fetchall()
+        cur.close()
+        conn.close()
+        return [dict(row) for row in rows]
 
     def __init__(self,id_equipe1: int, id_equipe2: int, score_equipe1: int, score_equipe2: int, match_termine: bool):
         self.id_equipe1 = id_equipe1

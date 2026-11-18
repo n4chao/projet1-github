@@ -17,5 +17,11 @@ def creer_match():
         match_termine=data["match_termine"]
     )
     Match.creer_match(match)
-    match.resultat_match()  # Appel de la méthode pour déterminer le résultat du match et mettre à jour les statistiques des équipes
+   
     return jsonify({"message": "Match créé avec succès"}), 201
+
+@match_bp.route("/matchs", methods=["GET"])
+def get_matchs():
+    matchs = Match.lister_matchs()
+    return jsonify(matchs), 200
+
