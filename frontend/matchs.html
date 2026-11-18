@@ -22,9 +22,20 @@
     </nav>
 
     <main>
-        <h1>Matchs</h1>
-        <p>Page à venir</p>
-    </main>
-    <script src="js/api.js" type="module"></script>
+    <h1>Matchs</h1>
+    <p id="message-matchs"></p>
+    <table id="tableau-matchs" hidden>
+        <thead>
+            <tr>
+                <th>Domicile</th>
+                <th>Visiteur</th>
+                <th>Score</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody id="tableMatchs"></tbody>
+    </table>
+</main>
+<script src="js/matchs.js" type="module"></script>
 </body>
 </html>
