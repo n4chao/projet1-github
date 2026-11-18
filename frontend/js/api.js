@@ -85,13 +85,13 @@ async function postJoueur(nom, prenom, age, numero, id_equipe) {
 	});
 	return await response.json();
 }
-export {
-    getEquipes,
-    getEquipeParId,
-    getJoueursParEquipe,
-    getClassement,
-    getMatchs,
-    postMatch,
-    postEquipe,
-    postJoueur
+	export {
+	getEquipes,
+	getEquipeParId, 
+	getJoueursParEquipe,
+	getClassement,
+	getMatchs,
+	postMatch,
+	postEquipe,
+	postJoueur
 };

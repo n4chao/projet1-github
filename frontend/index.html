@@ -1,23 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <link rel = "stylesheet" href="css/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Page Accueil</title>
+    <title>Accueil</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
 </head>
 <body>
     <nav class="navbar">
-        <a href="classement.html">Classement</a>
-        <a href="equipes.html">Equipes</a>
-        <a href="matchs.html">Matchs</a>
-        <a href="admin.html" >Administration</a>
-        <a href="index.html">Accueil</a>
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Logo du site">
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="classement.html">Classement</a>
+            <a href="equipes.html">Equipes</a>
+            <a href="matchs.html">Matchs</a>
+            <a href="admin.html" >Administration</a>
+        </div>
     </nav>
     <main>
-        <h1>Accueil</h1>
-        <p>Page à venir</p>
+        <h1>M9GoaLeague</h1>
+        <p>Saison de goalball 2026-2027: Restez à l'affut des matchs à venir!</p>
+        <img src="images/goalball.png" alt="Dessin d'un joueur de goalball" class="banniere-img">
+
+        <p class="stat">Nombre d'équipes inscrites : <strong id="nb-equipes">…</strong></p>
+
+        <div class="actions">
+            <a href="classement.html" class="bouton">Voir le classement</a>
+            <a href="equipes.html" class="bouton">Voir les équipes</a>
+        </div>
     </main>
-    <script src="js/api.js" type="module"></script>
-</body>
+<script src="js/index.js" type="module"></script></body>
 </html>
