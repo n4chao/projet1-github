@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration de la Ligue</title>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Logo du site">
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="classement.html">Classement</a>
+            <a href="equipes.html">Equipes</a>
+            <a href="matchs.html">Matchs</a>
+            <a href="admin.html">Administration</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Administration de la Ligue</h1>
+
+        <!-- créer équipe -->
+        <section class="admin-section">
+            <h2>Créer une équipe</h2>
+            <form id="form-create-equipe">
+                <div>
+                    <label for="nom-equipe">Nom de l'équipe :</label>
+                    <input type="text" id="nom-equipe" name="nom" required>
+                </div>
+
+                <div>
+                    <label for="score">Score :</label>
+                    <input type="number" id="score" name="score" required>
+                </div>
+
+                <div>
+                    <label for="but_pour">Buts pour :</label>
+                    <input type="number" id="but_pour" name="but_pour" required>
+                </div>
+
+                <div>
+                    <label for="but_contre">Buts contre :</label>
+                    <input type="number" id="but_contre" name="but_contre" required>
+                </div>
+
+                <button type="submit">Créer l'équipe</button>
+            </form>
+
+            <div id="message-equipe" class="message-zone"></div>
+        </section>
+
+        <!-- Ajouter joueur -->
+        <section class="admin-section">
+            <h2>Ajouter un joueur</h2>
+            <form id="form-create-joueur">
+
+                <div>
+                    <label for="select-equipe-joueur">Équipe :</label>
+                    <select id="select-equipe-joueur" name="equipe_id" required>
+                        <option value="">-- Sélectionner une équipe --</option>
+                        <!-- Peuplée dynamiquement via GET /equipes -->
+                    </select>
+                </div>
+
+                <div>
+                    <label for="nom-joueur">Nom du joueur :</label>
+                    <input type="text" id="nom-joueur" name="nom" required>
+                </div>
+
+                <div>
+                    <label for="prenom-joueur">Prénom du joueur :</label>
+                    <input type="text" id="prenom-joueur" name="prenom" required>
+                </div>
+
+                <div>
+                    <label for="age">Âge :</label>
+                    <input type="number" id="age" name="age" min="1" required>
+                </div>
+
+                <div>
+                    <label for="num-jersey">Numéro de dossard :</label>
+                    <input type="number" id="num-jersey" name="numero" min="0" required>
+                </div>
+
+                <button type="submit">Ajouter le joueur</button>
+            </form>
+
+            <div id="message-joueur" class="message-zone"></div>
+        </section>
+
+        <!-- Enregistrer match -->
+        <section class="admin-section">
+            <h2>Enregistrer un match</h2>
+            <form id="form-create-match">
+
+                <div>
+                    <label for="equipe-domicile">Équipe domicile :</label>
+                    <select id="equipe-domicile" name="equipe_domicile_id" required>
+                        <option value="">-- Sélectionner une équipe --</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="score-domicile">Score domicile :</label>
+                    <input type="number" id="score-domicile" name="score_domicile" min="0" required>
+                </div>
+
+                <div>
+                    <label for="equipe-visiteur">Équipe visiteur :</label>
+                    <select id="equipe-visiteur" name="equipe_visiteur_id" required>
+                        <option value="">-- Sélectionner une équipe --</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="score-visiteur">Score visiteur :</label>
+                    <input type="number" id="score-visiteur" name="score_visiteur" min="0" required>
+                </div>
+
+                <button type="submit">Enregistrer le match</button>
+            </form>
+
+            <div id="message-match" class="message-zone"></div>
+        </section>
+    </main>
+
+    <script src="js/admin.js" type="module"></script>
+</body>
+</html>

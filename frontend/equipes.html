@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Equipes</title>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Logo du site">
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="classement.html">Classement</a>
+            <a href="equipes.html">Equipes</a>
+            <a href="matchs.html">Matchs</a>
+            <a href="admin.html">Administration</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Equipes</h1>
+
+        <div id="liste-equipes">
+            <p>Chargement des équipes...</p>
+        </div>
+
+        <p id="message-erreur"></p>
+    </main>
+
+
+    <script type="module">
+        import { getEquipes } from "./js/api.js";
+
+        const liste = document.getElementById("liste-equipes");
+        const messageErreur = document.getElementById("message-erreur");
+
+
+        // Afficher toutes les équipes
+        async function afficherEquipes() {
+
+            try {
+                const equipes = await getEquipes();
+
+                liste.replaceChildren();
+
+                if (equipes.length === 0) {
+                    liste.textContent = "Aucune équipe à afficher.";
+                    return;
+                }
+
+                equipes.forEach(equipe => {
+
+                    const bloc = document.createElement("section");
+
+                    const lien = document.createElement("a");
+
+                    const titre = document.createElement("h2");
+
+                    const stats = document.createElement("p");
+
+
+                    // Lien vers la page de détails
+                    lien.href = `equipe-detail.html?id=${encodeURIComponent(equipe.id_equipe)}`;
+
+                    titre.textContent = equipe.nom_equipe;
+
+                    lien.appendChild(titre);
+
+
+                    // Statistiques de l'équipe
+                    stats.textContent =
+                        `Points : ${equipe.score ?? 0} | Buts pour : ${equipe.buts_pour ?? 0}`;
+
+                    bloc.append(lien, stats);
+
+                    liste.appendChild(bloc);
+
+                });
+
+            } catch (erreur) {
+
+                messageErreur.textContent =
+                    "Impossible de charger les équipes. Vérifiez que l'API est démarrée.";
+
+                liste.replaceChildren();
+
+            }
+        }
+
+
+        afficherEquipes();
+
+    </script>
+
+</body>
+</html>

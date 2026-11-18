@@ -49,8 +49,8 @@ class Equipe:
         conn = get_connexion()
         cur = conn.cursor()
         cur.execute("""
-        SELECT * FROM Equipe ORDER BY score DESC
-        """)
+        SELECT * FROM Equipe ORDER BY score DESC 
+        """) #trier les lignes par score 
         row = cur.fetchall()
         cur.close()
         conn.close() 
@@ -110,6 +110,36 @@ class Equipe:
         conn.commit()
         cur.close()
         conn.close()
+
+
+    
+    @staticmethod
+    def ajouter_equipe(equipe):
+        conn = get_connexion()
+        conn.execute("PRAGMA foreign_keys = ON")
+        cur = conn.cursor()
+
+        cur.execute(
+            """
+            INSERT INTO equipe (nom_equipe, buts_pour, buts_contre, score)
+            VALUES (?, ?, ?, ?)
+            """,
+            (
+                equipe.nom_equipe,
+                equipe.buts_pour,
+                equipe.buts_contre,
+                equipe.score
+            )
+        )
+
+        id_equipe = cur.lastrowid
+
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        return id_equipe
+
 
     def __init__(self, nom_equipe: str, score: int, buts_pour: int, buts_contre: int):
         self.nom_equipe = nom_equipe
