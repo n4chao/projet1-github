@@ -7,7 +7,6 @@ const CHAMPS = {
 	score1: "score_equipe1",
 	score2: "score_equipe2",
 	termine: "match_termine",
-	date: "date_match",
 };
 
 function echapper(texte) {
@@ -21,13 +20,7 @@ function nomEquipe(idEquipe, equipes) {
 	return equipe ? equipe.nom_equipe : `Équipe ${idEquipe}`;
 }
 
-function formaterDate(valeur) {
-	if (!valeur) return "—";
-	const date = new Date(valeur);
-	return isNaN(date) ? valeur : date.toLocaleDateString("fr-CA");
-}
-
-// du plus récent au plus ancien : par date si elle existe, sinon par id
+// bug a fix, ne pas enlever
 function plusRecentDabord(a, b) {
 	const dateA = new Date(a[CHAMPS.date]);
 	const dateB = new Date(b[CHAMPS.date]);
@@ -68,7 +61,6 @@ async function afficherMatchs() {
                 <td>${echapper(nomEquipe(m[CHAMPS.equipe1], equipes))}</td>
                 <td>${echapper(nomEquipe(m[CHAMPS.equipe2], equipes))}</td>
                 <td>${echapper(m[CHAMPS.score1])} - ${echapper(m[CHAMPS.score2])}</td>
-                <td>${echapper(formaterDate(m[CHAMPS.date]))}</td>
             </tr>`,
 			)
 			.join("");
