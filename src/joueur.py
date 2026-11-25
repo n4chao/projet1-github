@@ -1,4 +1,4 @@
-from docs.connexion_db import get_connexion
+from docs.connexion_db import get_connexion, est_postgresql
 from equipe import Equipe
 
 
@@ -9,20 +9,36 @@ class Joueur:
         conn = get_connexion()
         cur = conn.cursor()
 
-        cur.execute(
-            """
-            INSERT INTO Joueur (nom, prenom, age, num_jersey, nombre_buts, id_equipe)
-            VALUES (?, ?, ?, ?, ?, ?)
-            """,
-            (
-                joueur.nom,
-                joueur.prenom,
-                joueur.age,
-                joueur.numero,
-                joueur.nb_but,
-                joueur.id_equipe
+        if est_postgresql():
+            cur.execute(
+                """
+                INSERT INTO Joueur (nom, prenom, age, num_jersey, nombre_buts, id_equipe)
+                VALUES (%s, %s, %s, %s, %s, %s)
+                """,
+                (
+                    joueur.nom,
+                    joueur.prenom,
+                    joueur.age,
+                    joueur.numero,
+                    joueur.nb_but,
+                    joueur.id_equipe
+                )
             )
-        )
+        else:
+            cur.execute(
+                """
+                INSERT INTO Joueur (nom, prenom, age, num_jersey, nombre_buts, id_equipe)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    joueur.nom,
+                    joueur.prenom,
+                    joueur.age,
+                    joueur.numero,
+                    joueur.nb_but,
+                    joueur.id_equipe
+                )
+            )
 
         conn.commit()
         cur.close()
@@ -59,17 +75,30 @@ class Joueur:
         conn = get_connexion()
         cur = conn.cursor()
 
-        cur.execute(
-            """
-            UPDATE Joueur
-            SET id_equipe = ?
-            WHERE id_joueur = ?
-            """,
-            (
-                id_equipe,
-                id_joueur
+        if est_postgresql():
+            cur.execute(
+                """
+                UPDATE Joueur
+                SET id_equipe = %s
+                WHERE id_joueur = %s
+                """,
+                (
+                    id_equipe,
+                    id_joueur
+                )
             )
-        )
+        else:
+            cur.execute(
+                """
+                UPDATE Joueur
+                SET id_equipe = ?
+                WHERE id_joueur = ?
+                """,
+                (
+                    id_equipe,
+                    id_joueur
+                )
+            )
 
         conn.commit()
         cur.close()
@@ -80,14 +109,24 @@ class Joueur:
         conn = get_connexion()
         cur = conn.cursor()
 
-        cur.execute(
-            """
-            SELECT *
-            FROM Joueur
-            WHERE id_equipe = ?
-            """,
-            (id_equipe,)
-        )
+        if est_postgresql():
+            cur.execute(
+                """
+                SELECT *
+                FROM Joueur
+                WHERE id_equipe = %s
+                """,
+                (id_equipe,)
+            )
+        else:
+            cur.execute(
+                """
+                SELECT *
+                FROM Joueur
+                WHERE id_equipe = ?
+                """,
+                (id_equipe,)
+            )
 
         rows = cur.fetchall()
 
