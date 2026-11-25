@@ -1,4 +1,4 @@
-from docs.connexion_db import get_connexion, est_postgress
+from docs.connexion_db import get_connexion, est_postgresql
 from equipe import Equipe
 
 
@@ -9,7 +9,7 @@ class Joueur:
         conn = get_connexion()
         cur = conn.cursor()
 
-        if est_postgress():
+        if est_postgresql():
             cur.execute(
                 """
                 INSERT INTO Joueur (nom, prenom, age, num_jersey, nombre_buts, id_equipe)
