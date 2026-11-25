@@ -75,7 +75,7 @@ class Joueur:
         conn = get_connexion()
         cur = conn.cursor()
 
-        if est_postgress():
+        if est_postgresql():
             cur.execute(
                 """
                 UPDATE Joueur
@@ -109,7 +109,7 @@ class Joueur:
         conn = get_connexion()
         cur = conn.cursor()
 
-        if est_postgress():
+        if est_postgresql():
             cur.execute(
                 """
                 SELECT *
