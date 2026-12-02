@@ -73,11 +73,22 @@ class Equipe:
                             row[i], row[j] = row[j], row[i]
             return row
 
-    # méthode pour augmenter les stats d'une équipe, c'est-à-dire le score, les buts pour et les buts contre. La mtéhode prendra deux aguments, la statistique et la valeur, en point, à ajouter.
+    # méthode pour augmenter les stats d'une équipe, c'est-à-dire le les matchs joués, le score, les buts pour et les buts contre. La mtéhode prendra deux aguments, la statistique et la valeur, en point, à ajouter.
     @staticmethod
     def augmenter_statistique(id_equipe: int, statistique: str, valeur: int):
         conn = get_connexion()
         cur = conn.cursor()
+        if statistiques=="match_joues":
+            if est_postgresql():
+                cur.execute(
+                    "UPDATE equipe SET matchs_joues = matchs_joues + %s WHERE id_equipe = %s",
+                    (valeur, id_equipe)
+                )
+            else:
+                cur.execute(
+                    "UPDATE equipe SET matchs_joues = matchs_joues + ? WHERE id_equipe = ?",
+                    (valeur, id_equipe)
+                )
         if statistique == "score":
             if est_postgresql():
                 cur.execute(
@@ -160,8 +171,9 @@ class Equipe:
 
         return id_equipe
 
-    def __init__(self, nom_equipe: str, score: int, buts_pour: int, buts_contre: int):
+    def __init__(self, nom_equipe: str, matchs_joues: int, score: int, buts_pour: int, buts_contre: int):
         self.nom_equipe = nom_equipe
+        self.matchs_joues = matchs_joues
         self.score = score
         self.buts_pour = buts_pour
         self.buts_contre = buts_contre

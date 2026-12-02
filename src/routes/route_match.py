@@ -10,11 +10,13 @@ def creer_match():
     if not all(key in data for key in ["id_equipe1", "id_equipe2", "score_equipe1", "score_equipe2", "match_termine"]): #cette ligne vérfie s,Il y a des lignes manquante et, si oui, renvoie une erreur à l'utilisateur.
         return jsonify({"erreur": "Certaines données sont manquantes"}), 400
     match = Match(
+        id_tournoi=data.get("id_tournoi", None),  # Valeur par défaut si id_tournoi n'est pas fourni
         id_equipe1=data["id_equipe1"],
         id_equipe2=data["id_equipe2"],
         score_equipe1=data["score_equipe1"],
         score_equipe2=data["score_equipe2"],
-        match_termine=data["match_termine"]
+        match_termine=data["match_termine"],
+        phase=data.get("phase", "reguliere")  # Valeur par défaut si phase n'est pas fourni
     )
     Match.creer_match(match)
    

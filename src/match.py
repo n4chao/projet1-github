@@ -51,13 +51,15 @@ class Match:
         conn.close()
         return [dict(row) for row in rows]
 
-    def __init__(self, id_equipe1: int, id_equipe2: int, score_equipe1: int, score_equipe2: int, match_termine: bool):
+    def __init__(self, id_tournoi: int, id_equipe1: int, id_equipe2: int, score_equipe1: int, score_equipe2: int, match_termine: bool, phase: str = "reguliere"):
+        self.id_tournoi = id_tournoi
         self.id_equipe1 = id_equipe1
         self.id_equipe2 = id_equipe2
         self.score_equipe1 = score_equipe1
         self.score_equipe2 = score_equipe2
         self.match_termine = match_termine
-        if self.match_termine:
+        self.phase = phase
+        if self.match_termine and self.phase == "reguliere":
             self.resultat_match()
         else:
             print("Le match n'est pas terminé, impossible de déterminer le résultat")
